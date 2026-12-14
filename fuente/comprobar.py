@@ -46,10 +46,14 @@ for q in qs:
     k = q.get("chk", "out")
     src = q.get("run") or q.get("code", "")
     n = len(q["w"])
-    if k in ("out", "err", "muestra", "muestraerr", "lineas", "nada", "clase"):
+    if k in ("out", "err", "muestra", "muestraerr", "lineas", "nada", "clase", "errono", "explica"):
         out, err = correr(src)
         if k == "out":
             real = err or out
+        elif k == "explica":
+            real = "\n".join(x for x in (out, err) if x)
+        elif k == "errono":
+            real = err or "Ninguna, funciona"
         elif k == "err":
             real = err
         elif k == "muestra":

@@ -10,6 +10,7 @@ Generador de preguntas tipo test para repasar las bases de Python.
 | 02 Colecciones y referencias | Listas, tuplas, conjuntos, diccionarios, `==` e `is`, copias |
 | 03 Funciones y módulos | Parámetros, `return`, valores por defecto, ámbito, `import` y pruebas |
 
+- **Aprende:** 19 lecciones muy simples con ejemplos, buscador de conceptos y lista de trampas.
 - **Infinito:** preguntas sin fin por bloque o apartado, con 3 o 4 respuestas y explicación.
 - **Examen:** simulacro con el mismo número de preguntas de cada bloque y nota final.
 - **Fallos:** repite lo que has fallado hasta acertarlo.
@@ -25,7 +26,7 @@ Un único `index.html` sin dependencias, que se construye a partir de `fuente/`:
 node fuente/construir.mjs index.html
 ```
 
-Las preguntas de código salen de 100 generadores. Sus respuestas se comprueban ejecutándolas en Python:
+Las preguntas de código salen de 109 generadores. Sus respuestas y los ejemplos de teoría se comprueban ejecutándolas en Python:
 
 ```
 node fuente/construir.mjs --muestra qs.json 60

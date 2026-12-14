@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Test de Python SGE</title>
 <meta name="claude:search" content="Generador de preguntas tipo test sobre bases de Python: tipos y bucles, colecciones y referencias, funciones y módulos. Se practica sin fin por bloque o mezclado, con 3 o 4 respuestas, o se hace un simulacro de examen con nota. Guarda los fallos para repetirlos. Tiene aspecto de hoja de examen con círculos, un color por bloque (magenta, azul y naranja) y una serpiente amarilla que crece con la racha de aciertos.">
-<meta name="description" content="Tipo test sin fin de bases de Python: tipos y bucles, colecciones y referencias, funciones y módulos. Con 3 o 4 respuestas y simulacro de examen.">
+<meta name="description" content="Teoría fácil y tipo test sin fin de bases de Python: tipos y bucles, colecciones y referencias, funciones y módulos. Con 3 o 4 respuestas y simulacro de examen.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23a8175f'/%3E%3Cpath d='M7 8v11a4 4 0 0 0 9 0v-6a4 4 0 0 1 9 0v11' fill='none' stroke='%23ffd43b' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
@@ -100,6 +100,13 @@ a{color:var(--form)}.fb a{color:var(--ink)}
 .tema:hover{background:var(--tint)}.tema small{font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
 .diez{grid-column:1/-1;display:flex;gap:4px}.diez u{width:17px;height:17px;border:1.5px solid var(--form);border-radius:50%}.diez u.l{background:var(--form)}
 .aviso{background:var(--nobg);border-radius:14px;padding:18px 22px;margin-top:18px}
+.lec{max-width:880px}.lec .gr2{margin:14px 0 10px}.idea{font-size:20px;line-height:1.45;max-width:56ch;margin:0 0 22px}
+.cosa{background:var(--bg);border-radius:5px;padding:22px 26px 24px;margin-top:14px;box-shadow:0 2px 0 var(--line)}
+.cosa h3{margin:0 0 6px;font-size:20px;line-height:1.3;font-weight:750}.cosa p{margin:0;max-width:64ch;font-size:17px}.cosa small{display:block;color:var(--soft);font-size:14px;margin-bottom:4px}
+.cosa .cod{margin:16px 0 0}.sale{background:#2a2230;color:#f1e9f0;padding:12px 18px 14px;font:15px/1.6 "JetBrains Mono",Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}.sale b{display:block;font:14px/1.5 Archivo,system-ui,sans-serif;color:#b9abb8}.sale.mal{color:#ff9a90}
+.ojo{background:var(--tint);border:2px solid var(--form);border-radius:14px;padding:18px 24px;margin-top:20px}.ojo h3{margin:0 0 6px;font-size:20px;color:var(--form)}.ojo ul{margin:0;padding-left:20px}.ojo li{margin:7px 0;max-width:66ch}.ojo code{background:var(--bg)}
+.busca{width:100%;max-width:560px;min-height:54px;border:2px solid var(--form);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-size:17px;padding:0 16px;margin-bottom:22px}
+.tema .ley{color:var(--ok);font-weight:650}
 @media(max-width:900px){.dos,.bl{grid-template-columns:minmax(0,1fr)}.filas{grid-template-columns:repeat(auto-fill,minmax(114px,1fr))}.bl h3{min-height:0}}
 @media(max-width:640px){
 .w{padding-inline:12px}.cab{padding-top:16px}#campo{margin-block:12px 10px}nav{gap:3px}nav button{flex:1 0 auto;padding:0 6px;font-size:14px}
@@ -107,7 +114,7 @@ a{color:var(--form)}.fb a{color:var(--ink)}
 pre{font-size:13px}pre li{padding-left:40px}pre li::before{width:26px}
 .op{grid-template-columns:40px minmax(0,1fr);gap:4px 12px;min-height:58px;padding:8px 12px 8px 10px;font-size:16px}.op.m span{font-size:14px}.op em{grid-column:2}
 .filtros{padding-top:14px}#ajustes{display:flex;justify-content:space-between;gap:12px;align-items:center;width:100%;min-height:50px;padding:6px 16px;border:0;border-radius:12px;background:var(--bg);text-align:left;line-height:1.3}#ajustes b{color:var(--form);flex:none}#ajustes[aria-expanded=false]~*{display:none}.seg button{padding:0 12px}
-.port,.nota{grid-template-columns:minmax(0,1fr)}.port svg{max-width:270px;order:-1}.cal{justify-self:center}
+.cosa{padding:18px 16px 20px}.idea{font-size:18px}.port,.nota{grid-template-columns:minmax(0,1fr)}.port svg{max-width:270px;order:-1}.cal{justify-self:center}
 .hint.tec{display:none}.inf .acc:has(.bt.p){position:sticky;bottom:0;background:var(--bg);padding-block:10px;margin-bottom:-12px}.inf .acc .bt.p{flex:1}}
 @media(prefers-reduced-motion:no-preference){body,header,.papel,.hoja{transition:background-color .35s}.op,.bt{transition:background-color .12s,border-color .12s,transform .1s}.op.ok i,.op.sel i{animation:pop .28s}@keyframes pop{50%{transform:scale(1.22)}}}
 @media(prefers-reduced-motion:reduce){#campo.mal{animation:none}}
@@ -822,13 +829,304 @@ T("36","¿Qué hace `pass` dentro de un `except`?","Nada, permite continuar",["T
 T("36","¿Qué es una buena prueba?","La que falla cuando se incumple su regla",["La que siempre pasa, aunque cambie el código","La que usa los datos más cómodos","La que muestra muchos mensajes"],"Comprueba resultados, extremos, rechazos y efectos sobre los datos.");
 T("36","¿Qué debe devolver `media([0])` según el contrato del profesor?","`0.0`, porque hay un dato válido",["ValueError, porque no hay datos","`None`, porque la suma es cero","ZeroDivisionError, por el cero"],"`[0]` no es una lista vacía: se divide 0 entre 1.");
 
+/* Preguntas añadidas tras repasar los desplegables, los ejercicios, los casos y el repaso final del profesor */
+G("15",()=>{const v=notas(4,2,10),c=v.filter(x=>x>=5).length,m=Math.max(...v);return{q:"¿Qué muestra este resumen de notas?",code:`notas = ${py(v)}
+aprobados = 0
+for nota in notas:
+    if nota >= 5:
+        aprobados += 1
+print(max(notas), aprobados)`,a:`${m} ${c}`,w:[`${c} ${m}`,`${m} ${v.length}`,`${v.at(-1)} ${c}`,`${m} ${c+1}`,`${sum(v)} ${c}`],why:`\`max\` da el valor más grande, ${m}, y el contador cuenta las notas de 5 o más: ${c}.`}});
+G("25",()=>{const n=sample(["ana","luis","eva","noa"],2),v=shuffle([` ${n[0][0].toUpperCase()+n[0].slice(1)} `,n[0],n[1].toUpperCase()]),k=R(0,1);return{code:`nombres = ${src(v)}
+unicos = set()
+for nombre in nombres:
+    unicos.add(nombre${k?".strip().lower()":""})
+print(len(unicos))`,a:k?2:3,w:[1,2,3,0],why:k?"Al limpiar espacios y mayúsculas, dos de los nombres quedan iguales y el conjunto guarda uno solo.":"Sin normalizar, los espacios y las mayúsculas hacen que los tres textos sean distintos.",fam:k}});
+G("33",()=>{const l=R(3,6),v=shuffle([l,l+R(1,3),l+R(1,3),l-R(1,2)]),ok=v.filter(x=>x>l);return{code:`def mayores(valores, limite):
+    seleccionados = []
+    for valor in valores:
+        if valor > limite:
+            seleccionados.append(valor)
+    return seleccionados
+
+datos = ${py(v)}
+print(mayores(datos, ${l}))
+print(len(datos))`,a:S(py(ok),4),w:[S(py(v.filter(x=>x>=l)),4),S(py(ok),ok.length),S(py(v.filter(x=>x<l)),4),S("None",4)],why:`Solo entran los estrictamente mayores que ${l}, en el mismo orden. La función crea una lista nueva: \`datos\` conserva sus 4 elementos.`}});
+G("31",()=>{const v=pick([[4,6],[3,9],[5,7],[8,2],[10,4]]),m=fl(sum(v)/2),c=v.filter(x=>x>=5).length;const D=(a,b)=>`{'media': ${a}, 'aprobados': ${b}}`;return{code:`def resumen(notas):
+    aprobados = 0
+    for nota in notas:
+        if nota >= 5:
+            aprobados += 1
+    return {"media": sum(notas) / len(notas), "aprobados": aprobados}
+
+print(resumen(${py(v)}))`,a:D(m,c),w:[D(sum(v)/2,c),D(m,3-c),D(fl(sum(v)),c),"None"],why:"La función devuelve un diccionario con dos datos. La media lleva `.0` porque `/` siempre da un float."}});
+G("24",()=>{const c=sample(PCS,2),r=sample(RAM,2),s=R(0,1);return{q:"El alta no comprueba si el código existe. ¿Qué se muestra?",code:`equipos = {"${c[0]}": ${r[0]}}
+equipos["${s?c[0]:c[1]}"] = ${r[1]}
+print(equipos)`,a:s?`{'${c[0]}': ${r[1]}}`:`{'${c[0]}': ${r[0]}, '${c[1]}': ${r[1]}}`,w:[`{'${c[0]}': ${r[1]}}`,`{'${c[0]}': ${r[0]}, '${s?c[0]:c[1]}': ${r[1]}}`,`{'${c[0]}': ${r[0]}}`,"KeyError"],why:s?"La clave ya existía: asignar sustituye el valor anterior sin avisar. Por eso hay que comprobar antes.":"La clave es nueva: se añade otra entrada.",fam:s}});
+G("17",()=>{const n=R(2,9),c=pick([["print(\"Total: \" + str("+n+"))","Ninguna, funciona","`str` convierte el número en texto y ya se pueden unir."],["print(int(\""+n+"\") + 1)","Ninguna, funciona","El texto es un entero válido: se convierte y se suma."],["print(\""+n+"\" + 1)","TypeError","No se puede sumar texto y entero."],["print(int(\""+n+" euros\"))","ValueError","El texto contiene letras: no representa un entero."],["print("+n+" / 0)","ZeroDivisionError","No se puede dividir entre cero."]]);return{q:`¿Qué excepción provoca \`${c[0]}\`?`,a:c[1],w:["TypeError","ValueError","ZeroDivisionError","Ninguna, funciona"],run:c[0],chk:"errono",why:c[2],mono:1,fam:c[2]}});
+
+/* repaso final del profesor: las que corresponden a estos tres bloques */
+P("16","Un programa debe aceptar cinco notas válidas, pero cuenta también las rechazadas para terminar. ¿Qué requisito incumple?","Reunir cinco datos válidos",["El uso de clases y objetos","La instalación de VS Code","Mostrar la media con decimales"],"Debe terminar al reunir cinco notas aceptadas. Las rechazadas requieren otro intento.");
+P("24","La búsqueda convierte los códigos a mayúsculas, pero el alta los guarda sin normalizar. ¿Cómo lo arreglas?","Aplicando la misma regla en las dos",["Usando `is` para comparar cadenas","Quitando las búsquedas del programa","Guardando cada código dos veces"],"La misma entrada debe producir el mismo código al guardar y al buscar.");
+P("31","Una función calcula y muestra un precio, pero otra necesita usar ese importe en una multiplicación. ¿Qué debe proporcionar la primera?","Un `return` con el dato",["Otro `print`","Una variable global","Un `input`"],"`return` permite usar el precio en otro cálculo. `print` solo lo escribe en la terminal.");
+P("32","Dos agendas creadas por separado muestran los contactos añadidos a una de ellas. ¿Qué revisas primero?","Una lista por defecto compartida",["El nombre del archivo README","El color de la terminal","La versión de Python"],"Una lista usada como valor por defecto se reutiliza entre llamadas.");
+/* propias: huecos detectados */
+T("15","¿Qué devuelve `max([4, 9, 6])`?","`9`",["`3`","`6`","`19`"],"`max` devuelve el valor más grande. `len` daría 3 y `sum`, 19.");
+T("16","¿Qué tipo de error da `int(\"hola\")`?","ValueError",["TypeError","NameError","SyntaxError"],"El tipo es válido (texto), pero el contenido no representa un entero.");
+T("26","`b = a.copy()` con fichas dentro. Haces `b.append(otra_ficha)`. ¿Cambia la longitud de `a`?","No, la lista exterior es distinta",["Sí, comparten la misma lista","Sí, porque las fichas son las mismas","Solo si la ficha está vacía"],"Lo compartido son las fichas que ya estaban, no las posiciones de las listas.");
+T("26","¿Qué comparte `b = a` cuando `a` es una lista de fichas?","Todo: la lista y las fichas",["Solo las fichas","Solo la lista exterior","Nada, crea una copia"],"No se copia nada: son dos nombres para el mismo objeto.");
+T("33","Quieres usar fuera un valor calculado dentro de una función. ¿Qué haces?","Devolverlo con `return` y guardarlo",["Mostrarlo con `print` dentro","Usar fuera el nombre de la variable local","Escribir la llamada sin asignarla"],"Los nombres locales no existen fuera y `print` solo muestra.");
+T("12","¿Qué comando ejecuta el archivo `main.py`?","`python main.py`",["`import main.py`","`python -m venv main.py`","`run main`"],"Según la instalación, el comando puede ser `python3` o `py`.");
+T("17","¿Qué diferencia hay entre TypeError y ValueError?","El tipo no encaja; el contenido no vale",["El contenido no vale; el tipo no encaja","Falta un nombre; falta una clave","Ninguna, son el mismo error"],"`\"5\" + 1` es TypeError. `int(\"hola\")` es ValueError.");
+
+/* opcional o ampliación según el profesor: solo salen si lo activas */
+const GO=(t,fn)=>{G(t,fn);GENS.at(-1).opc=1},TO=(...a)=>{T(...a);TEORIA.at(-1).opc=1};
+GO("21",()=>{const c=asc(sample(PCS,3)),r=sample(RAM,3),m=asc(r.map(x=>String(x).padStart(2,"0"))).map(Number)[1],ok=c.filter((_,i)=>r[i]>=m);return{code:`equipos = {${c.map((x,i)=>`"${x}": ${r[i]}`).join(", ")}}
+aptos = [codigo for codigo, ram in equipos.items() if ram >= ${m}]
+print(aptos)`,a:py(ok),w:[py(c.filter(x=>!ok.includes(x))),py(c.filter((_,i)=>r[i]>m)),py(r.filter(x=>x>=m)),py(c)],why:"La comprensión recorre las parejas, se queda con las que cumplen el `if` y guarda el código."}});
+GO("24",()=>{const n=sample(["red","linux","web","datos"],2),v=shuffle([n[0],n[0],n[1],...(R(0,1)?[n[0]]:[n[1]])]),k=n[0],q=v.filter(x=>x===k).length;return{code:`cuenta = {}
+for palabra in ${src(v)}:
+    cuenta[palabra] = cuenta.get(palabra, 0) + 1
+print(cuenta["${k}"], len(cuenta))`,a:`${q} 2`,w:[`${q} 4`,`1 2`,`${q-1} 2`,`4 2`,"KeyError"],why:`\`get(palabra, 0)\` da 0 la primera vez y después el contador anterior. «${k}» aparece ${q} veces y hay 2 claves distintas.`}});
+GO("34",()=>{const k=R(0,1);return{q:"¿Qué ocurre al ejecutarlo?",code:`def media(notas, *, decimales=2):
+    return round(sum(notas) / len(notas), decimales)
+
+print(media([5, 6, 8], ${k?"decimales=":""}1))`,a:k?"Muestra 6.3":"TypeError",w:["Muestra 6.3","TypeError","Muestra 6.33","Muestra 6","ValueError"],chk:"muestra",why:k?"`decimales` se pasa por su nombre, como exige el `*`.":"Lo que va detrás de `*` solo se puede pasar por nombre: `decimales=1`.",fam:k}});
+TO("25","¿Qué significa que un objeto sea hashable?","Que sirve como clave o elemento de un conjunto",["Que se puede ordenar de menor a mayor","Que se puede modificar después de crearlo","Que ocupa poca memoria en el programa"],"Las cadenas lo son y las listas no. En una tupla depende de todos sus elementos.");
+TO("21","¿Qué hace `[c for c, r in equipos.items() if r >= 8]`?","Crea una lista con las claves que cumplen",["Modifica el diccionario `equipos`","Crea un diccionario filtrado","Cuenta cuántos equipos cumplen"],"Es la versión abreviada de un `for` con `if` y `append`.");
+TO("26","¿Sirve `deepcopy` para duplicar cualquier cosa?","No, por ejemplo archivos o conexiones",["Sí, siempre duplica todo","Sí, si se importa de `copy`","No, solo funciona con números"],"Los recursos abiertos o con reglas propias requieren otro análisis.");
+TO("34","¿Qué indica el `*` en `def media(notas, *, decimales=2)`?","Que `decimales` se pasa por nombre",["Que `notas` se multiplica","Que admite cualquier número de listas","Que `decimales` es obligatorio"],"No es un argumento que tengas que pasar: forma parte de la firma.");
+
+/* TEORÍA FÁCIL. E("apartado", idea en una frase, [[qué es, explicación, código?, resultado?]], [trampas])
+   El resultado de cada código se comprueba con Python real. */
+const EXPL={};
+const E=(t,idea,cosas,ojo)=>EXPL[t]={idea,cosas,ojo};
+
+E("11","Programar es decirle al ordenador, paso a paso, qué hacer con unos datos para sacar un resultado.",[
+["Entrada, proceso y salida","Entrada: los datos que recibes. Proceso: lo que haces con ellos. Salida: lo que muestras. Piensa en las tres antes de escribir nada."],
+["Variable","Un nombre para guardar un dato y usarlo después.","edad = 20\nprint(edad)","20"],
+["`print`","Muestra algo en la pantalla.","print(\"Hola\")","Hola"],
+["Contador","Una variable que empieza en 0 y suma 1 cada vez que pasa algo. `x += 1` significa «súmale 1 a x».","notas = [4, 5, 8]\naprobados = 0\nfor nota in notas:\n    if nota >= 5:\n        aprobados += 1\nprint(aprobados)","2"],
+["Caso límite","Probar con lo raro: la lista vacía, el valor justo en el borde (el 5), el más grande. Ahí se esconden los fallos."],
+["Error de sintaxis","Está mal escrito y Python ni siquiera puede empezar. Ejemplo: olvidar los dos puntos del `if`."],
+["Error de ejecución","Está bien escrito, pero al hacerlo no se puede. Ejemplo: dividir entre cero.","print(10 / 0)","ZeroDivisionError"],
+["Error lógico","El programa termina sin quejarse, pero el resultado está mal. Es el más traicionero porque nadie te avisa. Ejemplo: poner `> 5` y dejar fuera a quien sacó un 5."],
+["Depurador","Herramienta para ejecutar el programa línea a línea y ver cuánto vale cada variable."]
+],["El contador se pone a 0 **antes** del bucle. Si lo pones dentro, se borra en cada vuelta.","Sin los dos puntos es error de **sintaxis**. Dividir entre cero es de **ejecución**. Resultado incorrecto sin avisos es **lógico**."]);
+
+E("12","Lo que necesitas para escribir y ejecutar Python en tu ordenador.",[
+["Archivo `.py`","Un archivo de texto con código Python. Se ejecuta entero, de arriba abajo."],
+["Terminal","La ventana donde escribes comandos y donde aparece lo que muestra `print`."],
+["`python --version`","Comprueba que Python está instalado y qué versión es. El curso pide la 3.10 o posterior."],
+["Entorno virtual `.venv`","Una carpeta que guarda los paquetes de **un solo proyecto**, para que no se mezclen con los de otros. Se crea con `python -m venv .venv`."],
+["Intérprete","El programa que lee y ejecuta tu código. En VS Code lo eliges con «Python: Select Interpreter»."],
+["Biblioteca estándar","Las herramientas que ya vienen con Python. No hay que instalarlas."],
+["Punto de interrupción","Una marca en una línea. El programa se para **justo antes** de ejecutarla y puedes mirar las variables."],
+["README","Archivo de texto que explica cómo ejecutar el proyecto."],
+["Expresión suelta","En un archivo, una cuenta escrita sola no muestra nada. Hace falta `print`.","plazas = 8\nplazas + 2\nprint(plazas)","8"]
+],["No llames a tus archivos `random.py`, `json.py` o `unittest.py`: Python podría coger el tuyo en vez del suyo.","La carpeta `.venv` **no se entrega**, porque se puede volver a crear."]);
+
+E("13","Los datos tienen tipo, y según se cumplan condiciones el programa hace una cosa u otra.",[
+["`int`","Número entero, sin decimales: `20`.","print(type(20).__name__)","int"],
+["`float`","Número con decimales: `4.5`. También `7.0`, aunque el decimal sea cero."],
+["`str`","Texto. Va entre comillas. `\"20\"` es texto, aunque parezca un número."],
+["`bool`","Solo dos valores: `True` (verdadero) o `False` (falso)."],
+["`input`","Pregunta algo a quien usa el programa. **Siempre** devuelve texto, aunque escriba un número."],
+["`int(...)`","Convierte a entero. Así puedes hacer cuentas con lo que escribió el usuario.","texto = \"20\"\nprint(int(texto) + 1)","21"],
+["Indentación","Los 4 espacios al principio de la línea. Dicen qué líneas están **dentro** de un `if`, un `for` o una función. En Java lo hacen las llaves."],
+["`=` y `==`","`=` guarda un valor. `==` pregunta si dos cosas son iguales."],
+["`if`, `elif`, `else`","Si pasa esto, haz A. Si no, pero pasa esto otro, haz B. Y si no, haz C.","plazas = 0\nif plazas == 0:\n    print(\"Completo\")\nelse:\n    print(\"Disponible\")","Completo"],
+["`and`, `or`, `not`","`and`: se tienen que cumplir las dos. `or`: basta con una. `not`: le da la vuelta.","print(True and False)\nprint(True or False)\nprint(not True)","False\nTrue\nFalse"],
+["`for` con `range`","Repite. `range(1, 4)` da 1, 2 y 3: el último número **no entra**.","for n in range(1, 4):\n    print(n)","1\n2\n3"],
+["Iterable","Algo que se puede recorrer de uno en uno, como una lista o un `range`."],
+["`strip()` y `lower()`","`strip()` quita los espacios de los lados. `lower()` pasa a minúsculas. Sirven para limpiar lo que escribe la gente.","print(\" SÍ \".strip().lower())","sí"]
+],["`bool(\"False\")` es `True`: es un texto con letras. Solo el texto **vacío** es falso.","`range(5)` da 0, 1, 2, 3, 4. Nunca el 5.","Sumar texto y número (`\"4\" + 2`) da **TypeError**."]);
+
+E("14","Hacer cuentas, juntar textos y convertir un tipo en otro.",[
+["`/`","Divide. El resultado **siempre** lleva decimales.","print(6 / 2)","3.0"],
+["`//`","Divide y se queda con la parte entera, redondeando hacia **abajo**.","print(7 // 2)\nprint(-7 // 2)","3\n-4"],
+["`%`","El resto, lo que sobra de la división. No es un porcentaje.","print(7 % 2)","1"],
+["Unir textos con `+`","Con textos, `+` los pega. Con números, suma.","print(\"4\" + \"6\")\nprint(4 + 6)","46\n10"],
+["f-string","Un texto con una `f` delante. Lo que pongas entre llaves se cambia por su valor.","nombre = \"Ana\"\nprint(f\"Hola, {nombre}\")","Hola, Ana"],
+["`:.2f`","Dentro de una f-string, muestra el número con 2 decimales. Solo cambia cómo se **ve**, no la variable.","x = 3.14159\nprint(f\"{x:.2f}\")\nprint(x)","3.14\n3.14159"],
+["`int(3.9)`","De un número con decimales, `int` corta los decimales sin redondear.","print(int(3.9))\nprint(int(-3.5))","3\n-3"],
+["`str(...)`","Convierte algo en texto.","print(\"Tengo \" + str(20))","Tengo 20"],
+["Precisión de los `float`","El ordenador guarda los decimales de forma aproximada. Para dinero exacto, trabaja con céntimos enteros.","print(0.1 + 0.2 == 0.3)","False"]
+],["`int(\"3.5\")` da **ValueError** (es texto), pero `int(3.5)` da 3 (es un número).","`-7 // 2` da **-4** (baja), pero `int(-3.5)` da **-3** (va hacia cero).","El decimal va con **punto**: `float(\"4,5\")` da ValueError."]);
+
+E("15","Elegir qué camino seguir y repetir cosas sin pasarse ni quedarse corto.",[
+["Solo entra uno","En un `if / elif / else` se ejecuta el **primero** que se cumple y los demás se saltan.","nota = 9\nif nota >= 5:\n    print(\"Aprobado\")\nelif nota >= 9:\n    print(\"Sobresaliente\")","Aprobado"],
+["`0 <= nota <= 10`","Pregunta si la nota está entre 0 y 10, con los dos incluidos.","nota = 10\nprint(0 <= nota <= 10)","True"],
+["`for`","Para recorrer una lista o repetir un número de veces que ya sabes."],
+["`while`","Repite **mientras** se cumpla algo. Para cuando no sabes cuántas veces será.","n = 0\nwhile n < 3:\n    n += 1\nprint(n)","3"],
+["`break`","Sal del bucle ya.","for n in [1, 2, 3]:\n    if n == 2:\n        break\n    print(n)","1"],
+["`continue`","Sáltate esta vuelta y sigue con la siguiente.","for n in [1, 2, 3]:\n    if n == 2:\n        continue\n    print(n)","1\n3"],
+["Acumulador","Una variable que va **sumando valores**. El contador cuenta veces; el acumulador suma cantidades.","total = 0\nfor n in [2, 7, 5]:\n    total += n\nprint(total)","14"],
+["Media","La suma dividida entre cuántos hay. `len` dice cuántos elementos hay.","notas = [2, 7, 5]\nprint(sum(notas) / len(notas) > 4)\nprint(len(notas))","True\n3"],
+["`max(...)`","El valor más grande.","print(max([4, 9, 6]))","9"],
+["Bucle infinito","Un `while` que no para nunca porque la condición siempre se cumple y no hay `break`."]
+],["Pon primero la condición **más exigente**: antes `>= 9` que `>= 5`.","Una línea dentro del bucle se repite. La misma línea sin sangría se ejecuta una sola vez, al final.","Calcular la media de una lista vacía falla: se divide entre cero."]);
+
+E("16","La gente escribe cosas raras: comprueba los datos antes de usarlos.",[
+["Validar","Comprobar que un dato vale antes de usarlo. Son dos pasos: ¿es un número? ¿está en el rango?"],
+["Excepción","El aviso de error que lanza Python cuando algo no se puede hacer. Si nadie la atiende, el programa se para."],
+["`try` y `except`","«Intenta esto y, si falla, haz esto otro», en vez de que el programa se rompa.","try:\n    nota = int(\"hola\")\nexcept ValueError:\n    print(\"Escribe un número\")","Escribe un número"],
+["`ValueError`","El tipo vale, pero el contenido no. `int(\"hola\")`: es texto, pero no es un número."],
+["Comprobar el rango","`-1` sí es un número, así que `int` no falla. Hay que rechazarlo con un `if`.","nota = int(\"-1\")\nif not 0 <= nota <= 10:\n    print(\"Fuera de rango\")","Fuera de rango"],
+["Volver a pedir","Se mete en un `while`. Si el dato está mal, `continue` vuelve a preguntar. Si está bien, se guarda."],
+["`append`","Añade un dato al final de una lista. Aquí se usa solo cuando la nota ya es válida."]
+],["El orden es **primero convertir y después mirar el rango**.","Un intento incorrecto **no cuenta** como nota.","`except ValueError` no atrapa un nombre mal escrito. Eso es NameError y se arregla corrigiendo el código."]);
+
+E("17","Cuando algo falla, Python te dice qué ha pasado y dónde. Hay que saber leerlo.",[
+["Traceback","El texto que sale cuando el programa se rompe. Empieza a leer por la **última línea**: ahí está el tipo de error."],
+["`NameError`","Usas un nombre que no existe. Casi siempre es una errata.","total = 5\nprint(totla)","NameError"],
+["`TypeError`","Mezclas tipos que no pueden ir juntos.","print(\"5\" + 1)","TypeError"],
+["`ValueError`","El contenido no sirve.","print(int(\"hola\"))","ValueError"],
+["`ZeroDivisionError`","Has dividido entre cero.","print(5 / 0)","ZeroDivisionError"],
+["`assert`","«Esto tiene que ser verdad». Si lo es, no pasa nada y sigue. Si no, lanza AssertionError.","assert 2 + 2 == 4\nprint(\"Bien\")\nassert 2 + 2 == 5","Bien\nAssertionError"],
+["Comprobar un arreglo","Repite la prueba que fallaba **y** otra que ya funcionaba, por si has roto algo."]
+],["Un error **lógico** no enseña traceback.","`assert` sirve para probar mientras programas, no para validar lo que escribe el usuario: se puede desactivar.","Tipos que no encajan: **TypeError**. Contenido que no vale: **ValueError**."]);
+
+E("21","Una colección guarda muchos datos juntos. Hay cuatro, y cada una sirve para algo.",[
+["Lista `[ ]`","Como la lista de la compra: tiene orden, puede repetir y la puedes cambiar.","codigos = [\"PC01\", \"PC02\"]\ncodigos.append(\"PC03\")\nprint(codigos)","['PC01', 'PC02', 'PC03']"],
+["Índice","El número de posición. Se empieza a contar desde **0**.","codigos = [\"PC01\", \"PC02\"]\nprint(codigos[0])","PC01"],
+["Tupla `( )`","Como una lista, pero cerrada con candado: no puedes cambiar sus posiciones.","ficha = (\"PC01\", 8)\nprint(ficha[1])\nficha[1] = 16","8\nTypeError"],
+["Conjunto `{ }`","Una bolsa sin repetidos y sin orden. No tiene posiciones.","codigos = {\"PC01\", \"PC02\", \"PC01\"}\nprint(len(codigos))","2"],
+["Diccionario `{clave: valor}`","Como una agenda: buscas por el nombre (clave) y te da el teléfono (valor).","equipos = {\"PC01\": 8, \"PC02\": 16}\nprint(equipos[\"PC02\"])","16"],
+["Mutable e inmutable","Mutable: se puede cambiar (lista, conjunto, diccionario). Inmutable: no se puede (tupla, texto, número)."],
+["Cambiar o añadir en un diccionario","Si la clave existe, cambia su valor. Si no existe, la añade.","equipos = {\"PC01\": 8}\nequipos[\"PC01\"] = 12\nequipos[\"PC02\"] = 4\nprint(equipos)","{'PC01': 12, 'PC02': 4}"],
+["`.items()`","Recorre el diccionario dándote la clave y el valor a la vez.","equipos = {\"PC01\": 8}\nfor codigo, ram in equipos.items():\n    print(codigo, ram)","PC01 8"],
+["`len` e `in`","`len` cuenta cuántos hay. `in` pregunta si algo está dentro.","codigos = {\"PC01\", \"PC02\"}\nprint(\"PC01\" in codigos)","True"]
+],["`{}` es un **diccionario** vacío. El conjunto vacío es `set()`.","Recorrer un diccionario sin más (`for x in equipos`) da solo las **claves**.","¿Sin repetidos? Conjunto. ¿Buscar por código? Diccionario. ¿Orden y cambios? Lista. ¿Agrupar sin cambiar? Tupla."]);
+
+E("22","Poner otro nombre a una lista no crea otra lista. Es la trampa favorita de los test.",[
+["Referencia","La relación entre un nombre y su dato. Imagina una caja con una etiqueta pegada."],
+["`b = a`","**No copia.** Es la misma caja con dos etiquetas: lo que cambies desde una se ve en la otra.","a = [1]\nb = a\nb.append(2)\nprint(a)","[1, 2]"],
+["`b = a.copy()`","Ahora sí hay dos cajas. Añadir en una no cambia la otra.","a = [1]\nb = a.copy()\nb.append(2)\nprint(a)","[1]"],
+["`==`","¿Tienen **lo mismo** dentro?","a = [1]\nb = a.copy()\nprint(a == b)","True"],
+["`is`","¿Son **la misma caja**? Como dos gemelos: iguales, pero no la misma persona.","a = [1]\nb = a.copy()\nprint(a is b)","False"],
+["Lista dentro de lista","`original[0]` es la lista de dentro. `original[0][0]` es el dato.","original = [[\"PC01\"]]\nprint(original[0])\nprint(original[0][0])","['PC01']\nPC01"],
+["Copia superficial","`copy()` copia solo la caja de fuera. Las de dentro se siguen compartiendo.","original = [[\"PC01\"]]\ncopia = original.copy()\ncopia[0].append(\"PC02\")\nprint(original)","[['PC01', 'PC02']]"]
+],["`==` mira el contenido; `is` mira si es el mismo objeto.","Para comparar textos y números usa `==`. `is` se usa con None: `x is None`.","Antes de responder, pregúntate: ¿cuántas listas hay de verdad?"]);
+
+E("23","Coger trozos de una lista, añadir, ordenar y recorrer.",[
+["Último elemento `[-1]`","-1 es el último.","codigos = [\"A\", \"B\", \"C\"]\nprint(codigos[-1])","C"],
+["Corte `[1:3]`","Un trozo: empieza en el 1 y para **antes** del 3.","codigos = [\"A\", \"B\", \"C\", \"D\"]\nprint(codigos[1:3])","['B', 'C']"],
+["`IndexError`","Pides una posición que no existe.","codigos = [\"A\", \"B\"]\nprint(codigos[5])","IndexError"],
+["`append` y `extend`","`append` mete **una cosa**, aunque sea una lista entera. `extend` mete los elementos **uno a uno**.","a = [1, 2]\na.append([3, 4])\nprint(a)\nb = [1, 2]\nb.extend([3, 4])\nprint(b)","[1, 2, [3, 4]]\n[1, 2, 3, 4]"],
+["`None`","Significa «nada». Es lo que devuelven `append` y `sort`, porque cambian la lista pero no te dan nada a cambio."],
+["`sorted(lista)`","Te da una lista **nueva** ordenada. La original queda igual.","ram = [16, 4, 8]\nprint(sorted(ram))\nprint(ram)","[4, 8, 16]\n[16, 4, 8]"],
+["`lista.sort()`","Ordena **la propia** lista y devuelve None.","ram = [16, 4, 8]\nram.sort()\nprint(ram)","[4, 8, 16]"],
+["`enumerate`","Te da la posición y el elemento a la vez.","for posicion, codigo in enumerate([\"A\", \"B\"]):\n    print(posicion, codigo)","0 A\n1 B"],
+["`remove(valor)`","Borra la **primera** vez que aparece ese valor.","ram = [4, 8, 4]\nram.remove(4)\nprint(ram)","[8, 4]"],
+["Filtrar","Quedarte con algunos. Haz una lista nueva y añade solo los que valen.","aptas = []\nfor ram in [4, 16, 8]:\n    if ram >= 8:\n        aptas.append(ram)\nprint(aptas)","[16, 8]"]
+],["`lista = lista.append(x)` **pierde la lista**: se queda en None. Igual con `sort()`.","Nunca borres de una lista mientras la recorres: se salta elementos.","Una posición que no existe da error. Un corte que no existe da `[]`."]);
+
+E("24","Guardar fichas por su código, buscarlas sin que falle y no machacar lo que ya había.",[
+["Ficha dentro del inventario","Un diccionario dentro de otro. El primer corchete busca el equipo; el segundo, el dato.","inventario = {\"PC01\": {\"ram\": 8, \"prestado\": False}}\nprint(inventario[\"PC01\"][\"ram\"])","8"],
+["`KeyError`","Pides con corchetes una clave que no existe.","equipos = {\"PC01\": 8}\nprint(equipos[\"PC99\"])","KeyError"],
+["`.get(clave, alternativa)`","Busca sin romperse. Si no está, te da la alternativa; si no pones alternativa, te da None.","equipos = {\"PC01\": 8}\nprint(equipos.get(\"PC99\", \"No existe\"))\nprint(equipos.get(\"PC99\"))","No existe\nNone"],
+["`clave in diccionario`","¿Existe esta clave? Da True o False.","equipos = {\"PC01\": 8}\nprint(\"PC99\" in equipos)","False"],
+["Normalizar","Escribir siempre los códigos igual, para que « pc01 » y «PC01» sean lo mismo.","print(\" pc01 \".strip().upper())","PC01"],
+["`upper()`","Pasa a mayúsculas. Devuelve un texto **nuevo**; el original no cambia.","codigo = \"pc01\"\ncodigo.upper()\nprint(codigo)","pc01"],
+["Alta protegida","Primero miras si el código ya existe y solo guardas si no está.","equipos = {\"PC01\": 8}\nif \"PC01\" in equipos:\n    print(\"Duplicado\")\nelse:\n    equipos[\"PC01\"] = 16\nprint(equipos)","Duplicado\n{'PC01': 8}"],
+["`dict(parejas)`","Crea un diccionario desde una lista de parejas.","print(dict([(\"PC01\", 8), (\"PC02\", 16)]))","{'PC01': 8, 'PC02': 16}"]
+],["Comprueba **antes** de asignar. Si asignas primero, ya has borrado lo anterior.","`strip()` solo quita los espacios de los **lados**, no los de en medio.","Que `\"PC01\" in inventario` sea True no dice si está prestado, solo que existe."]);
+
+E("25","Repartir los datos de una tupla y comparar grupos con conjuntos.",[
+["Desempaquetar","Repartir varios datos en varias variables, en orden.","ficha = (\"PC01\", 8)\ncodigo, ram = ficha\nprint(codigo)\nprint(ram)","PC01\n8"],
+["Tupla de un elemento","Necesita una coma. Sin ella, es solo un texto entre paréntesis.","print(type((\"PC01\",)).__name__)\nprint(type((\"PC01\")).__name__)","tuple\nstr"],
+["`set(lista)`","Quita los repetidos.","revisados = [\"PC02\", \"PC01\", \"PC02\"]\nprint(len(set(revisados)))","2"],
+["Unión `|`","Todos los de los dos grupos, sin repetir.","print(sorted({\"A\", \"B\"} | {\"B\", \"C\"}))","['A', 'B', 'C']"],
+["Intersección `&`","Solo los que están en **los dos**.","print(sorted({\"A\", \"B\"} & {\"B\", \"C\"}))","['B']"],
+["Diferencia `-`","Los del primero que **no están** en el segundo.","ayer = {\"A\", \"B\"}\nhoy = {\"B\", \"C\"}\nprint(sorted(hoy - ayer))\nprint(sorted(ayer - hoy))","['C']\n['A']"],
+["Altas y bajas","Altas: `hoy - ayer` (lo nuevo). Bajas: `ayer - hoy` (lo que ya no está)."],
+["Qué puede ser clave","Textos, números y tuplas de textos o números. Una **lista no**: da TypeError.","datos = {[\"PC01\"]: 8}","TypeError"]
+],["En la resta de conjuntos el **orden importa**.","Al pasar a conjunto pierdes cuántas veces salía cada cosa.","`sorted(conjunto)` devuelve una **lista**, por eso sale con corchetes."]);
+
+E("26","Hay tres maneras de «copiar» y cada una comparte más o menos.",[
+["`b = a`","No copia nada. Todo es lo mismo."],
+["`b = a.copy()`","Copia superficial: caja de fuera nueva, pero las fichas de dentro son **las mismas**.","a = [{\"ram\": 8}]\nb = a.copy()\nb[0][\"ram\"] = 16\nprint(a[0][\"ram\"])","16"],
+["`deepcopy(a)`","Copia profunda: todo nuevo, también lo de dentro. Cambiar una no toca la otra.","from copy import deepcopy\na = [{\"ram\": 8}]\nb = deepcopy(a)\nb[0][\"ram\"] = 16\nprint(a[0][\"ram\"])","8"],
+["Añadir no es modificar","Con `copy()`, añadir una ficha a `b` no afecta a `a`. Modificar una ficha que ya estaba, sí.","a = [{\"ram\": 8}]\nb = a.copy()\nb.append({\"ram\": 4})\nprint(len(a), len(b))","1 2"],
+["Tupla con fichas dentro","El candado protege las posiciones, no lo que hay dentro de cada ficha.","consulta = ({\"ram\": 8},)\nconsulta[0][\"ram\"] = 16\nprint(consulta[0][\"ram\"])","16"],
+["`is not`","¿Son objetos distintos?","a = [1]\nb = a.copy()\nprint(a is not b)","True"]
+],["Mira **a qué nivel** está el cambio: ¿a la lista (`append`) o a la ficha de dentro (`[0][\"ram\"]`)?","No uses `deepcopy` siempre: a veces quieres que varios compartan el mismo dato actualizado."]);
+
+E("31","Una función es una receta con nombre: la escribes una vez y la usas cuando quieras.",[
+["`def`","Crea la función. Crearla **no** la ejecuta.","def duplicar(numero):\n    return numero * 2\n\nprint(duplicar(3))","6"],
+["Llamar","Usar la función, poniendo su nombre y los paréntesis: `duplicar(3)`."],
+["Parámetro","El nombre que aparece en la definición. En `def duplicar(numero)`, es `numero`."],
+["Argumento","El dato concreto que le pasas al llamarla. En `duplicar(3)`, es `3`."],
+["`return`","Devuelve el resultado a quien llamó, para guardarlo o seguir haciendo cuentas."],
+["`print` no es `return`","`print` lo enseña en pantalla. `return` te lo da en la mano. Sin `return`, la función devuelve None.","def doble(n):\n    print(n * 2)\n\nx = doble(4)\nprint(x)","8\nNone"],
+["Contrato","Lo que promete la función: qué recibe, qué devuelve, qué rechaza y qué modifica."],
+["`raise`","Lanza un error a propósito para decir «con este dato no puedo».","def media(notas):\n    if not notas:\n        raise ValueError(\"Sin datos\")\n    return sum(notas) / len(notas)\n\ntry:\n    media([])\nexcept ValueError as error:\n    print(\"Aviso:\", error)","Aviso: Sin datos"],
+["`if not notas`","Se cumple cuando la lista está **vacía**."],
+["Anotaciones de tipo","`def f(n: int) -> int` dice qué se espera. Es una nota informativa: Python **no** lo comprueba.","def sumar(a: int, b: int) -> int:\n    return a + b\n\nprint(sumar(\"2\", \"3\"))","23"]
+],["Si la función solo hace `print`, `x = funcion()` guarda **None**.","Parámetro: en la definición. Argumento: en la llamada.","`[0]` no es una lista vacía: tiene un dato, que es cero."]);
+
+E("32","Puedes dejar un dato ya puesto por si quien llama no lo da. Cuidado si ese dato es una lista.",[
+["Valor por defecto","El valor que se usa si no pasas ese argumento.","def saludar(nombre, saludo=\"Hola\"):\n    return f\"{saludo}, {nombre}\"\n\nprint(saludar(\"Ana\"))\nprint(saludar(\"Ana\", \"Buenas\"))","Hola, Ana\nBuenas, Ana"],
+["Se crea una sola vez","Python crea el valor por defecto al **definir** la función, no en cada llamada."],
+["La trampa `nombres=[]`","Esa lista es la misma para todas las llamadas y se va llenando.","def agregar(nombre, nombres=[]):\n    nombres.append(nombre)\n    return nombres\n\nprint(agregar(\"Ana\"))\nprint(agregar(\"Luis\"))","['Ana']\n['Ana', 'Luis']"],
+["La solución `nombres=None`","Pones None y creas la lista **dentro**. Así cada llamada tiene la suya.","def agregar(nombre, nombres=None):\n    if nombres is None:\n        nombres = []\n    nombres.append(nombre)\n    return nombres\n\nprint(agregar(\"Ana\"))\nprint(agregar(\"Luis\"))","['Ana']\n['Luis']"],
+["Por qué `is None`","Porque `if not nombres` también se cumple con una lista vacía que te hayan pasado, y la cambiarías por otra sin querer."]
+],["Lista por defecto `=[]` significa que **se comparte** entre llamadas.","Un texto o un número por defecto no da problemas, porque no se pueden modificar."]);
+
+E("33","Seguir con el dedo por dónde va el programa: entra en la función, sale con `return` y continúa.",[
+["Orden de ejecución","Python se salta el cuerpo al definir. Entra cuando llamas, y al volver sigue por donde iba.","def doble(n):\n    print(\"Dentro\")\n    return n * 2\n\nprint(\"Antes\")\nr = doble(3)\nprint(\"Después:\", r)","Antes\nDentro\nDespués: 6"],
+["`return` termina","En cuanto se ejecuta un `return`, la función se acaba. Lo de debajo no se hace.","def estado(nota):\n    if nota >= 5:\n        return \"Aprobado\"\n    return \"Pendiente\"\n\nprint(estado(7))","Aprobado"],
+["Variable local","La que nace dentro de una función solo existe ahí dentro.","def calcular():\n    total = 6\n    return total\n\ntotal = 100\ncalcular()\nprint(total)","100"],
+["Guardar lo devuelto","Si no lo guardas en una variable, el resultado se pierde: `resultado = calcular(3)`."],
+["Cambiar el nombre","Dentro de la función, `valores = [8, 9]` solo mueve la etiqueta de dentro. Fuera no cambia nada.","def sustituir(valores):\n    valores = [8, 9]\n\ndatos = [8]\nsustituir(datos)\nprint(datos)","[8]"],
+["Cambiar la lista","`valores.append(9)` sí modifica la lista de verdad, y se nota fuera.","def agregar(valores):\n    valores.append(9)\n\ndatos = [8]\nagregar(datos)\nprint(datos)","[8, 9]"]
+],["Si el `return` está **dentro** del `for`, la función termina en la primera vuelta.","Con el mismo nombre dentro y fuera, son **dos variables distintas**.","`datos = agregar(datos)` deja `datos` en None si la función no devuelve nada."]);
+
+E("34","Distintas formas de pasar los datos a una función.",[
+["Por posición","Se reparten en orden: el primero al primero, el segundo al segundo.","def descontar(base, porcentaje=0):\n    return base * (1 - porcentaje / 100)\n\nprint(descontar(80, 25))","60.0"],
+["Por nombre","Dices a qué parámetro va cada uno y el orden ya da igual.","def descontar(base, porcentaje=0):\n    return base * (1 - porcentaje / 100)\n\nprint(descontar(porcentaje=25, base=80))","60.0"],
+["Orden correcto","Primero los obligatorios y después los que tienen valor por defecto. Al llamar, primero por posición y luego por nombre."],
+["Variable global","La que está fuera de las funciones. Es mejor **pasar** el dato como argumento: se ve lo que necesita la función y es más fácil de probar."],
+["No hay sobrecarga","En Java puedes tener dos métodos con el mismo nombre. En Python, el segundo `def` **sustituye** al primero.","def calcular(x):\n    return x * 2\n\ndef calcular(x, y):\n    return x + y\n\nprint(calcular(2, 3))\nprint(calcular(2))","5\nTypeError"],
+["Docstring","Un texto entre comillas triples al principio de la función que explica qué hace. Informa, pero no comprueba nada."]
+],["Si falta un argumento obligatorio: **TypeError**.","`descontar(porcentaje=25, 80)` está mal escrito: el que va por posición tiene que ir primero.","Los límites los comprueba un `if`, no la docstring."]);
+
+E("35","Repartir el programa en varios archivos y usar en uno lo que has escrito en otro.",[
+["Módulo","Un archivo `.py` que puedes usar desde otro."],
+["`import operaciones`","Trae el archivo entero. Usas sus funciones con el nombre delante: `operaciones.duplicar(3)`."],
+["`from operaciones import duplicar`","Trae solo esa función. La usas directamente: `duplicar(3)`."],
+["Qué pasa al importar","Python **ejecuta** lo que esté suelto en ese archivo. Los `def` solo quedan preparados."],
+["`__name__`","Una variable que Python rellena sola. Vale `\"__main__\"` si ejecutas ese archivo directamente, o el nombre del módulo si lo importas.","print(__name__)","__main__"],
+["`if __name__ == \"__main__\":`","«Haz esto solo si me ejecutan a mí directamente». Si otro archivo me importa, no se hace.","def duplicar(n):\n    return n * 2\n\nif __name__ == \"__main__\":\n    print(duplicar(3))","6"],
+["`main.py` y `operaciones.py`","En `main.py` van las preguntas y los mensajes. En `operaciones.py`, solo los cálculos, sin `input` ni `print`."],
+["Dependencia circular","Dos archivos que se importan el uno al otro. Da problemas: que `main` importe a `operaciones` y no al revés."]
+],["Al importar **no** se escribe `.py`: es `import operaciones`.","Con `import operaciones`, escribir `duplicar(3)` a secas falla.","Las funciones quedan disponibles siempre. El `if` solo decide si se ejecuta la demostración."]);
+
+E("36","Comprobar que tus funciones hacen lo que prometen, con pruebas cortas.",[
+["Prueba con `assert`","Escribes el resultado que esperas. Si se cumple, silencio; si no, AssertionError.","def aprueba(nota):\n    return nota >= 5\n\nassert aprueba(5) is True\nassert aprueba(4) is False\nprint(\"Todo bien\")","Todo bien"],
+["Probar el límite","Para saber si has puesto `>=` o `>`, prueba justo con el 5. Con un 9 no notarías el fallo."],
+["`try` / `except` / `else`","El `else` se ejecuta solo si **no** hubo error.","try:\n    int(\"hola\")\nexcept ValueError:\n    print(\"Ha fallado, como esperaba\")\nelse:\n    print(\"No ha fallado\")","Ha fallado, como esperaba"],
+["`pass`","No hace nada. Se pone donde Python necesita una línea y tú no quieres hacer nada."],
+["Comprobar que no toca los datos","Haz una copia antes, llama a la función y compara después.","datos = [4, 6]\nantes = datos.copy()\nlen(datos)\nprint(datos == antes)","True"],
+["Tolerancia","Con decimales no compares con `==`. Mira si la diferencia es muy pequeña. `abs` quita el signo.","print(0.1 + 0.2 == 0.3)\nprint(abs((0.1 + 0.2) - 0.3) < 0.000001)","False\nTrue"],
+["`python -O`","Ejecuta Python **sin** los `assert`. Por eso no sirven para validar al usuario: para eso, `if`."]
+],["No captures cualquier `Exception`: podrías esconder otro fallo. Captura el que esperas.","`media([0])` da 0.0 y es válido. `media([])` tiene que dar ValueError."]);
+
+/* Lo que el profesor marca como opcional o ampliación */
+const OPC=[
+["Comprensión de lista","Crear una lista en una sola línea. Hace lo mismo que el `for` con un `if` y un `append`.","equipos = {\"PC01\": 8, \"PC02\": 16, \"PC03\": 4}\naptos = [codigo for codigo, ram in equipos.items() if ram >= 8]\nprint(aptos)","['PC01', 'PC02']"],
+["Contar frecuencias","Un diccionario que cuenta cuántas veces sale cada cosa. `get(clave, 0)` da 0 la primera vez.","cuenta = {}\nfor palabra in [\"red\", \"red\", \"linux\"]:\n    cuenta[palabra] = cuenta.get(palabra, 0) + 1\nprint(cuenta)","{'red': 2, 'linux': 1}"],
+["Hashable","Que sirve como clave de diccionario o como elemento de un conjunto. Los textos lo son; las listas, no."],
+["Parámetro solo por nombre","Lo que va después de `*` hay que pasarlo escribiendo su nombre.","def media(notas, *, decimales=2):\n    return round(sum(notas) / len(notas), decimales)\n\nprint(media([5, 6, 8], decimales=1))\nprint(media([5, 6], 1))","6.3\nTypeError"],
+["Límites de `deepcopy`","No sirve para todo: archivos abiertos o conexiones necesitan otro tratamiento."]];
+
 
 /* ───────── interfaz ───────── */
 const $=s=>document.querySelector(s),KEY="test-python-sge",L4="ABCD";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const md=s=>esc(s).replace(/`([^`]+)`/g,"<code>$1</code>");
 const color=s=>{let o="",i=0;const re=/(#[^\n]*)|("""[\s\S]*?"""|f?"[^"\n]*"|f?'[^'\n]*')|\b(def|return|for|in|if|elif|else|while|break|continue|try|except|raise|as|import|from|assert|not|and|or|is|None|True|False|pass)\b|\b(\d+(?:\.\d+)?)\b/g;for(const m of s.matchAll(re)){o+=esc(s.slice(i,m.index))+`<span class="${m[1]?"c":m[2]?"s":m[3]?"k":"n"}">${esc(m[0])}</span>`;i=m.index+m[0].length}return o+esc(s.slice(i))};
-const def={b:0,l:0,n:0,t:0,tot:30,st:{},fa:[],ex:null,rec:0};
+const def={b:0,l:0,n:0,t:0,tot:30,st:{},fa:[],ex:null,rec:0,op:0,le:"",vis:{}};
 let D={...def};try{D={...def,...JSON.parse(localStorage.getItem(KEY)||"{}")}}catch{}
 const guarda=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch{}};
 const ses=[];let abierto=0,racha=0,cur=null,fal=null,vista="infinito",borrar=0,avisoEx=0,soloMal=1;
@@ -842,7 +1140,7 @@ function monta(q){const n=D.n||pick([3,4]),ops=shuffle([q.a,...shuffle(q.w).slic
 function usada(q){usados[q.id]=(usados[q.id]||0)+1;recientes.push(clave(q));if(recientes.length>400)recientes.shift()}
 /* elige dentro de un apartado la pregunta menos vista */
 function deTema(u,l,evita){const quiereCod=D.t?D.t===1:Math.random()<.6;
- const ge=GENS.filter(g=>g.u===u&&g.l===l),te=TEORIA.filter(t=>t.u===u&&t.l===l);
+ const vale=x=>x.u===u&&x.l===l&&(D.op||!x.opc),ge=GENS.filter(vale),te=TEORIA.filter(vale);
  const rec=q=>recientes.includes(clave(q))||(evita&&evita.has(clave(q)));
  if(quiereCod&&ge.length)for(let i=0;i<14;i++){const c=sample(ge,3).map(genera).sort((a,b)=>(usados[a.id]||0)-(usados[b.id]||0)).find(q=>!rec(q));if(c)return c}
  if(te.length){const libres=te.filter(q=>!rec(q)),m=shuffle(libres.length?libres:te).sort((a,b)=>(usados[a.id]||0)-(usados[b.id]||0))[0];if(libres.length||D.t===2)return m}
@@ -859,14 +1157,14 @@ const tema=q=>`<p class="meta"><b>${q.u}.${q.l} ${esc(TEMAS[q.u-1][q.l-1])}</b>$
 const enlace=q=>`<a href="https://aula-python-poo.ketalsoft.chatgpt.site/#unidad/${q.u}/contenidos/apartado-${q.l}" target="_blank" rel="noopener">Leer el apartado ${q.u}.${q.l} en la web del profesor</a>`;
 const opciones=(q,ver)=>`<div class="ops">${q.ops.map((o,i)=>{const c=ver&&o===q.a?" ok":ver&&q.r===i?" no":!ver&&q.r===i?" sel":"";return`<button class="op${c}${q.cod&&q.chk!=="clase"?" m":""}" id="op${i}" data-op="${i}"${ver?' aria-disabled="true"':""}${!ver?` aria-pressed="${q.r===i}"`:""}><i>${L4[i]}</i><span>${q.cod?esc(o):md(o)}</span><em>${ver&&o===q.a?"✓ Correcta":ver&&q.r===i?"✗ Tu respuesta":""}</em></button>`}).join("")}</div>`;
 const cuerpo=q=>`${tema(q)}<h2 id="enun" tabindex="-1">${md(q.q)}</h2>${q.code?`<div class="cod"><div>programa.py</div><pre tabindex="0"><ol>${color(q.code).split("\n").map(x=>`<li>${x||" "}</li>`).join("")}</ol></pre></div>`:""}`;
-const expl=q=>{const ok=q.ops[q.r]===q.a;return`<div class="fb ${ok?"b":"x"}" id="fb" role="status"><strong>${ok?"Correcto":q.r===null?"En blanco":"Incorrecto"}</strong><p>${md(q.why)}</p>${enlace(q)}</div>`};
+const expl=q=>{const ok=q.ops[q.r]===q.a;return`<div class="fb ${ok?"b":"x"}" id="fb" role="status"><strong>${ok?"Correcto":q.r===null?"En blanco":"Incorrecto"}</strong><p>${md(q.why)}</p><button class="bt" data-lee="${q.u}${q.l}" style="margin:2px 0 12px">Explícamelo fácil</button><br>${enlace(q)}</div>`};
 const fila=(q,i,ver,ya,bot)=>{const t=bot?"button":"div";return`<${t} class="fila${ya?" ya":""}"${bot?` data-ir="${i}" aria-label="Pregunta ${i+1}${q.r===null?", sin responder":", respondida "+L4[q.r]}"`:""}><span>${i+1}</span>${q.ops.map((o,j)=>`<u class="${ver?(o===q.a?"o":q.r===j?"x":""):q.r===j?"l":""}"></u>`).join("")}</${t}>`};
 const barra=p=>`<div class="barra"><s style="width:${p}%"></s></div>`;
 const coma=n=>n.toFixed(2).replace(/\.?0+$/,"").replace(".",",");
 
 function filtros(){const seg=(id,t,ops,v)=>`<fieldset><legend>${t}</legend><div class="seg">${ops.map(([a,b])=>`<button id="${id}${a}" data-f="${id}" data-v="${a}" aria-pressed="${v===a}">${b}</button>`).join("")}</div></fieldset>`;
- const oculto=vista==="progreso"||vista==="fallos"||(vista==="examen"&&D.ex);$("#filtros").hidden=oculto;$("#filtros").style.display=oculto?"none":"";
- $("#filtros").innerHTML=`<button id="ajustes" aria-expanded="${!!abierto}"><span>${D.b?"Bloque 0"+D.b+(D.l?", "+D.b+"."+D.l:""):"Los tres bloques"}, ${D.n||"3 o 4"} respuestas${["",", código",", teoría"][D.t]}</span><b>${abierto?"Cerrar":"Cambiar"}</b></button>`+seg("b","Bloque",[[0,"Los tres"],[1,"01"],[2,"02"],[3,"03"]],D.b)+(D.b?`<div><label class="lab" for="apartado">Apartado</label><select id="apartado"><option value="0">Todo el bloque</option>${TEMAS[D.b-1].map((t,i)=>`<option value="${i+1}"${D.l===i+1?" selected":""}>${D.b}.${i+1} ${esc(t)}</option>`).join("")}</select></div>`:"")+seg("n","Respuestas",[[3,"3"],[4,"4"],[0,"Mezcla"]],D.n)+seg("t","Tipo",[[0,"Todo"],[1,"Código"],[2,"Teoría"]],D.t)+(vista==="examen"?seg("tot","Preguntas",[[15,"15"],[30,"30"],[60,"60"]],D.tot):"")}
+ const oculto=vista==="aprende"||vista==="progreso"||vista==="fallos"||(vista==="examen"&&D.ex);$("#filtros").hidden=oculto;$("#filtros").style.display=oculto?"none":"";
+ $("#filtros").innerHTML=`<button id="ajustes" aria-expanded="${!!abierto}"><span>${D.b?"Bloque 0"+D.b+(D.l?", "+D.b+"."+D.l:""):"Los tres bloques"}, ${D.n||"3 o 4"} respuestas${["",", código",", teoría"][D.t]}</span><b>${abierto?"Cerrar":"Cambiar"}</b></button>`+seg("b","Bloque",[[0,"Los tres"],[1,"01"],[2,"02"],[3,"03"]],D.b)+(D.b?`<div><label class="lab" for="apartado">Apartado</label><select id="apartado"><option value="0">Todo el bloque</option>${TEMAS[D.b-1].map((t,i)=>`<option value="${i+1}"${D.l===i+1?" selected":""}>${D.b}.${i+1} ${esc(t)}</option>`).join("")}</select></div>`:"")+seg("n","Respuestas",[[3,"3"],[4,"4"],[0,"Mezcla"]],D.n)+seg("t","Tipo",[[0,"Todo"],[1,"Código"],[2,"Teoría"]],D.t)+seg("op","Ampliación",[[0,"No"],[1,"Sí"]],D.op)+(vista==="examen"?seg("tot","Preguntas",[[15,"15"],[30,"30"],[60,"60"]],D.tot):"")}
 
 function vInf(){if(!cur)siguiente();const ver=cur.r!==null,ok=ses.filter(q=>q.ops[q.r]===q.a).length,de=Math.max(0,ses.length-30);
  return`<div class="dos inf"><section class="papel">${cuerpo(cur)}${opciones(cur,ver)}${ver?expl(cur):""}<div class="acc"><button class="bt ${ver?"p":""}" id="sig">${ver?"Siguiente pregunta":"Saltar"}</button><span class="hint tec">Teclas A, B, C, D para responder y Enter para seguir</span></div></section>
@@ -892,6 +1190,27 @@ function vPro(){const tot=Object.values(D.st).reduce((a,[o,t])=>[a[0]+o,a[1]+t],
  <div class="bl">${TEMAS.map((ts,i)=>`<section data-b="${i+1}"><h3>0${i+1} ${BLOQUES[i]}</h3>${ts.map((t,j)=>{const[o,n]=ocho(`${i+1}${j+1}`);return`<button class="tema" data-tema="${i+1},${j+1}"><span>${i+1}.${j+1} ${esc(t)}</span><small>${n?`${o}/${n}`:"sin hacer"}</small><span class="diez">${Array.from({length:10},(_,k)=>`<u class="${n&&Math.round(10*o/n)>k?"l":""}"></u>`).join("")}</span></button>`}).join("")}</section>`).join("")}</div>
  <div class="acc" style="margin-top:28px">${borrar?`<strong>¿Borrar progreso y fallos?</strong><button class="bt p" id="siBorra">Borrar todo</button><button class="bt" id="noBorra">Cancelar</button>`:`<button class="bt" id="borra">Borrar mi progreso</button>`}<span class="hint">El progreso se guarda solo en este navegador.</span></div>`}
 
+/* teoría fácil */
+const mdt=x=>md(x).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>"),ORDEN=Object.keys(EXPL),nom=t=>`${t[0]}.${t[1]} ${esc(TEMAS[t[0]-1][t[1]-1])}`;
+const cosa=([n,x,c,res],de="")=>`<article class="cosa">${de?`<small>${de}</small>`:""}<h3>${mdt(n)}</h3><p>${mdt(x)}</p>${c?`<div class="cod"><pre tabindex="0"><ol>${color(c).split("\n").map(l=>`<li>${l||" "}</li>`).join("")}</ol></pre><div class="sale${/Error$/.test(res)?" mal":""}"><b>Resultado</b>${esc(res)}</div></div>`:""}</article>`;
+const ojo=(l,t="No te dejes engañar")=>`<section class="ojo"><h3>${t}</h3><ul>${l.map(x=>`<li>${mdt(x)}</li>`).join("")}</ul></section>`;
+const llano=x=>x.normalize("NFD").replace(/[\u0300-\u036f`*]/g,"").toLowerCase();
+let busca="";
+function indice(){const b=llano(busca.trim());
+ if(b){const en=[...ORDEN.flatMap(t=>EXPL[t].cosas.map(c=>[c,nom(t)])),...OPC.map(c=>[c,"Ampliación"])],a=en.filter(([c])=>llano(c[0]).includes(b)),z=en.filter(([c])=>!llano(c[0]).includes(b)&&llano(c[1]).includes(b));
+  return a.length+z.length?`<div class="lec">${[...a,...z].slice(0,25).map(([c,d])=>cosa(c,d)).join("")}</div>`:`<p>No aparece «${esc(busca)}» en la teoría. Prueba con otra palabra, como «lista», «return» o «copia».</p>`}
+ return`<div class="bl">${TEMAS.map((ts,i)=>`<section data-b="${i+1}"><h3>0${i+1} ${BLOQUES[i]}</h3>${ts.map((_,j)=>{const t=`${i+1}${j+1}`;return`<button class="tema" data-lee="${t}"><span>${nom(t)}</span><small class="${D.vis[t]?"ley":""}">${D.vis[t]?"✓ Leído":""}</small></button>`}).join("")}</section>`).join("")}</div>`}
+function vApr(){const t=D.le;
+ if(t==="tr")return`<div class="lec"><h2 class="gr2" id="enun" tabindex="-1">Todas las trampas</h2><p class="idea">Léelo antes de entrar al examen. Es lo que más se confunde, apartado por apartado.</p>${ORDEN.map(k=>`<div data-b="${k[0]}">${ojo(EXPL[k].ojo,nom(k))}</div>`).join("")}<div class="acc"><button class="bt p" id="indice">Volver al índice</button></div></div>`;
+ if(t==="op")return`<div class="lec"><h2 class="gr2" id="enun" tabindex="-1">Ampliación</h2><p class="idea">Tu profesor lo marca como opcional. Déjalo para el final. Para que salga en los test, pon «Ampliación: Sí» en los filtros.</p>${OPC.map(c=>cosa(c)).join("")}<div class="acc"><button class="bt p" id="indice">Volver al índice</button></div></div>`;
+ if(EXPL[t]){const e=EXPL[t],i=ORDEN.indexOf(t),sg=ORDEN[i+1];
+  return`<div class="lec"><p class="meta" style="margin-top:8px"><button class="bt" id="indice">Índice</button><span>Lección ${i+1} de ${ORDEN.length}</span></p><h2 class="gr2" id="enun" tabindex="-1">${nom(t)}</h2><p class="idea">${mdt(e.idea)}</p>${e.cosas.map(c=>cosa(c)).join("")}${ojo(e.ojo)}
+  <div class="acc"><button class="bt p" data-tema="${t[0]},${t[1]}" data-ya="${t}">Ya lo entiendo, ponme preguntas</button>${sg?`<button class="bt" data-lee="${sg}" data-ya="${t}">Siguiente: ${nom(sg)}</button>`:`<button class="bt" data-lee="tr" data-ya="${t}">Ver todas las trampas</button>`}</div></div>`}
+ const n=ORDEN.filter(k=>D.vis[k]).length,sg=ORDEN.find(k=>!D.vis[k]);
+ return`<h2 class="gr2" id="enun" tabindex="-1" style="margin-top:14px">${n===ORDEN.length?"Ya has leído toda la teoría":n?`Llevas ${n} de ${ORDEN.length} lecciones`:"Empieza aquí, desde cero"}</h2><p class="idea">Cada lección explica qué es cada cosa, con un ejemplo y su resultado. Léela y haz después sus preguntas.</p>
+ <div class="acc" style="margin:0 0 24px">${sg?`<button class="bt p" data-lee="${sg}">${n?"Seguir":"Empezar"} por ${nom(sg)}</button>`:""}<button class="bt${sg?"":" p"}" data-lee="tr">Todas las trampas</button><button class="bt" data-lee="op">Ampliación</button></div>
+ <label class="lab" for="busca">¿Qué es…? Busca una palabra</label><input class="busca" id="busca" type="search" autocomplete="off" placeholder="return, diccionario, copia" value="${esc(busca)}"><div id="indi">${indice()}</div>`}
+
 /* dibujo de la portada: hoja de respuestas y lápiz */
 const DIBUJO=`<svg viewBox="0 0 320 300" aria-hidden="true"><g transform="rotate(-7 150 150)"><rect x="52" y="26" width="196" height="256" rx="5" fill="var(--line)"/><rect x="46" y="18" width="196" height="256" rx="5" fill="var(--tint)" stroke="var(--form)" stroke-width="2.5"/><rect x="66" y="38" width="96" height="13" rx="3" fill="var(--form)"/>${Array.from({length:9},(_,i)=>`<rect x="58" y="${72+i*21}" width="9" height="5" fill="var(--lapiz)"/>`+[0,1,2,3].map(j=>`<circle cx="${100+j*35}" cy="${75+i*21}" r="8" fill="${[1,0,3,2,0,1,9,9,9][i]===j?"var(--lapiz)":"var(--bg)"}" stroke="var(--form)" stroke-width="2"/>`).join("")).join("")}</g><g transform="translate(146 209) rotate(-42)"><path d="M0 0L34-13V13Z" fill="#f3d3a4"/><path d="M0 0L11-4.2V4.2Z" fill="#2f2b32"/><rect x="34" y="-13" width="118" height="9" fill="#ffe27a"/><rect x="34" y="-4" width="118" height="8" fill="#ffd43b"/><rect x="34" y="4" width="118" height="9" fill="#dca90f"/><rect x="152" y="-13" width="13" height="26" fill="#b9b3bb"/><path d="M165-13h12a9 9 0 0 1 9 9v8a9 9 0 0 1-9 9h-12Z" fill="#e8688f"/></g></svg>`;
 
@@ -914,9 +1233,9 @@ function corre(){if(pos<meta){pos++;bicho();anda=setTimeout(corre,48)}else{anda=
 function come(n){largo=n;meta=fruta;if(quieto.matches)pos=meta;if(!anda)corre();else fruta=meta+5}
 function avanza(ok){racha=ok?racha+1:0;D.rec=Math.max(D.rec||0,racha);if(ok)come(6+racha);else{largo=6;bicho();const c=$("#campo");c.classList.remove("mal");c.getBoundingClientRect();c.classList.add("mal")}}
 
-function pinta(foco){const act=vista==="infinito"?(cur||(siguiente(),cur)):vista==="examen"&&D.ex&&!D.ex.fin?D.ex.qs[D.ex.i]:vista==="fallos"?fal:null;
+function pinta(foco){const act=vista==="infinito"?(cur||(siguiente(),cur)):vista==="examen"&&D.ex&&!D.ex.fin?D.ex.qs[D.ex.i]:vista==="fallos"?fal:vista==="aprende"&&EXPL[D.le]?{u:D.le[0]}:null;
  document.body.dataset.b=act?act.u:D.b||1;largo=6+(vista==="examen"&&act?D.ex.qs.filter(x=>x.r!==null).length:racha);if(!anda)bicho();$("#marca").innerHTML=`<span><b>${racha}</b> de racha</span><span><b>${D.rec||0}</b> récord</span>`;
-const V={infinito:["Infinito",vInf],examen:["Examen",vEx],fallos:["Fallos"+(D.fa.length?` (${D.fa.length})`:""),vFal],progreso:["Progreso",vPro]};
+const V={aprende:["Aprende",vApr],infinito:["Infinito",vInf],examen:["Examen",vEx],fallos:["Fallos"+(D.fa.length?` (${D.fa.length})`:""),vFal],progreso:["Progreso",vPro]};
  $("#nav").innerHTML=Object.entries(V).map(([k,v])=>`<button id="nav-${k}" data-vista="${k}"${k===vista?' aria-current="page"':""}>${v[0]}</button>`).join("");
  filtros();$("#app").innerHTML=V[vista][1]();if(vista==="fallos"&&fal)document.body.dataset.b=fal.u;guarda();if(foco)$(foco)?.focus({preventScroll:true})}
 function ir(v){vista=v;borrar=0;avisoEx=0;try{history.replaceState(null,"","#"+v)}catch{}pinta("#nav-"+v)}
@@ -927,25 +1246,27 @@ function responde(i){
  else if(vista==="fallos"&&fal&&fal.r===null&&i<fal.ops.length){fal.r=i;const ok=+(fal.ops[i]===fal.a);avanza(ok);if(ok){D.fa=D.fa.filter(f=>clave(f)!==clave(fal));const s=ocho(fal.u+""+fal.l);D.st[fal.u+""+fal.l]=[s[0]+1,s[1]+1]}else anota(fal,0);trasResponder()}
  else if(vista==="examen"&&D.ex&&!D.ex.fin){const q=D.ex.qs[D.ex.i];if(i<q.ops.length){const nueva=q.r===null;q.r=q.r===i?null:i;if(nueva)come(6+D.ex.qs.filter(x=>x.r!==null).length);avisoEx=0;pinta("#op"+i)}}}
 function mueve(i){if(i<0||i>=D.ex.qs.length)return;D.ex.i=i;avisoEx=0;pinta("#enun");arriba()}
-const ACC={ajustes(){abierto=!abierto;pinta("#ajustes")},sig(){siguiente();pinta("#enun");arriba()},sigF(){const antes=fal&&clave(fal);fal=null;if(D.fa.length>1)D.fa=[...D.fa.filter(f=>clave(f)!==antes),...D.fa.filter(f=>clave(f)===antes)];pinta("#enun");arriba()},
+const ACC={indice(){D.le="";pinta("#enun");scrollTo(0,0)},ajustes(){abierto=!abierto;pinta("#ajustes")},sig(){siguiente();pinta("#enun");arriba()},sigF(){const antes=fal&&clave(fal);fal=null;if(D.fa.length>1)D.fa=[...D.fa.filter(f=>clave(f)!==antes),...D.fa.filter(f=>clave(f)===antes)];pinta("#enun");arriba()},
  empezar(){creaExamen();pinta("#enun");arriba()},ant(){mueve(D.ex.i-1)},pos(){mueve(D.ex.i+1)},entregar(){avisoEx=1;pinta("#seguro");$(".aviso").scrollIntoView({block:"nearest"})},volver(){avisoEx=0;pinta("#enun")},dejar(){avisoEx=2;pinta("#volver");$(".aviso").scrollIntoView({block:"nearest"})},abandona(){D.ex=null;avisoEx=0;pinta("#empezar")},
  seguro(){const e=D.ex;e.fin=Date.now();e.qs.forEach(q=>anota(q,+(q.ops[q.r]===q.a)));soloMal=1;avisoEx=0;pinta();scrollTo(0,0)},
  otro(){D.ex=null;pinta("#empezar");scrollTo(0,0)},aFallos(){fal=null;ir("fallos");scrollTo(0,0)},cambia(){soloMal=+!soloMal;pinta("#cambia")},aInf(){ir("infinito")},
  borra(){borrar=1;pinta("#noBorra")},noBorra(){borrar=0;pinta("#borra")},siBorra(){D.st={};D.fa=[];fal=null;borrar=0;pinta("#borra")}};
-document.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b||b.disabled)return;const d=b.dataset;
+document.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b||b.disabled)return;const d=b.dataset;if(d.ya)D.vis[d.ya]=1;
  if(d.vista)ir(d.vista);
+ else if(d.lee){D.le=d.lee;busca="";ir("aprende");$("#enun").focus({preventScroll:true});scrollTo(0,0)}
  else if(d.op!==undefined&&b.id)responde(+d.op);
  else if(d.ir)mueve(+d.ir);
  else if(d.tema){const[u,l]=d.tema.split(",").map(Number);D.b=u;D.l=l;cur=null;ir("infinito");scrollTo(0,0)}
  else if(d.f){D[d.f]=+d.v;if(d.f==="b")D.l=0;if(d.f!=="tot"&&cur)cur=null;pinta("#"+b.id)}
  else if(Object.hasOwn(ACC,b.id))ACC[b.id]()});
+document.addEventListener("input",ev=>{if(ev.target.id==="busca"){busca=ev.target.value;$("#indi").innerHTML=indice()}});
 document.addEventListener("change",ev=>{if(ev.target.id==="apartado"){D.l=+ev.target.value;cur=null;pinta("#apartado")}});
-document.addEventListener("keydown",ev=>{if(ev.ctrlKey||ev.metaKey||ev.altKey||ev.repeat||ev.target.tagName==="SELECT")return;const k=ev.key.toLowerCase(),i="1234".includes(k)&&k?"1234".indexOf(k):"abcd".indexOf(k);
+document.addEventListener("keydown",ev=>{if(ev.ctrlKey||ev.metaKey||ev.altKey||ev.repeat||["SELECT","INPUT"].includes(ev.target.tagName))return;const k=ev.key.toLowerCase(),i="1234".includes(k)&&k?"1234".indexOf(k):"abcd".indexOf(k);
  if(k.length===1&&i>=0){ev.preventDefault();responde(i)}
  else if(k==="enter"&&!["BUTTON","A"].includes(ev.target.tagName)){if(vista==="infinito"&&cur.r!==null)ACC.sig();else if(vista==="fallos"&&fal&&fal.r!==null)ACC.sigF();else if(vista==="examen"&&D.ex&&!D.ex.fin)mueve(D.ex.i+1)}
  else if(vista==="examen"&&D.ex&&!D.ex.fin&&ev.target.tagName!=="PRE"&&(k==="arrowright"||k==="arrowleft"))mueve(D.ex.i+(k==="arrowright"?1:-1))});
-const deHash=()=>{const h=location.hash.slice(1);return["infinito","examen","fallos","progreso"].includes(h)?h:null};
+const deHash=()=>{const h=location.hash.slice(1);return["aprende","infinito","examen","fallos","progreso"].includes(h)?h:null};
 addEventListener("hashchange",()=>{const h=deHash();if(h&&h!==vista){vista=h;pinta()}});
-vista=deHash()||"infinito";pinta();mide();const roC=new ResizeObserver(mide);roC.observe($("#campo").parentNode);
+vista=deHash()||(Object.keys(D.st).length?"infinito":"aprende");pinta();mide();const roC=new ResizeObserver(mide);roC.observe($("#campo").parentNode);
 }
 </script></body></html>
