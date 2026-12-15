@@ -10,7 +10,7 @@ Generador de preguntas tipo test para repasar las bases de Python.
 | 02 Colecciones y referencias | Listas, tuplas, conjuntos, diccionarios, `==` e `is`, copias |
 | 03 Funciones y módulos | Parámetros, `return`, valores por defecto, ámbito, `import` y pruebas |
 
-- **Aprende:** 19 lecciones muy simples con ejemplos y su equivalencia en Java, buscador de conceptos y lista de trampas.
+- **Aprende:** 19 lecciones muy simples con ejemplos, buscador de conceptos y lista de trampas.
 - **Infinito:** preguntas sin fin por bloque o apartado, con 3 o 4 respuestas y explicación.
 - **Examen:** simulacro con el mismo número de preguntas de cada bloque y nota final.
 - **Fallos:** repite lo que has fallado hasta acertarlo.

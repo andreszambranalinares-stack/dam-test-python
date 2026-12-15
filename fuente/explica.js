@@ -34,7 +34,7 @@ E("13","Los datos tienen tipo, y según se cumplan condiciones el programa hace 
 ["`bool`","Solo dos valores: `True` (verdadero) o `False` (falso)."],
 ["`input`","Pregunta algo a quien usa el programa. **Siempre** devuelve texto, aunque escriba un número."],
 ["`int(...)`","Convierte a entero. Así puedes hacer cuentas con lo que escribió el usuario.","texto = \"20\"\nprint(int(texto) + 1)","21"],
-["Indentación","Los 4 espacios al principio de la línea. Dicen qué líneas están **dentro** de un `if`, un `for` o una función. En Java lo hacen las llaves."],
+["Indentación","Los 4 espacios al principio de la línea. Dicen qué líneas están **dentro** de un `if`, un `for` o una función."],
 ["`=` y `==`","`=` guarda un valor. `==` pregunta si dos cosas son iguales."],
 ["`if`, `elif`, `else`","Si pasa esto, haz A. Si no, pero pasa esto otro, haz B. Y si no, haz C.","plazas = 0\nif plazas == 0:\n    print(\"Completo\")\nelse:\n    print(\"Disponible\")","Completo"],
 ["`and`, `or`, `not`","`and`: se tienen que cumplir las dos. `or`: basta con una. `not`: le da la vuelta.","print(True and False)\nprint(True or False)\nprint(not True)","False\nTrue\nFalse"],
@@ -189,7 +189,7 @@ E("34","Distintas formas de pasar los datos a una función.",[
 ["Por nombre","Dices a qué parámetro va cada uno y el orden ya da igual.","def descontar(base, porcentaje=0):\n    return base * (1 - porcentaje / 100)\n\nprint(descontar(porcentaje=25, base=80))","60.0"],
 ["Orden correcto","Primero los obligatorios y después los que tienen valor por defecto. Al llamar, primero por posición y luego por nombre."],
 ["Variable global","La que está fuera de las funciones. Es mejor **pasar** el dato como argumento: se ve lo que necesita la función y es más fácil de probar."],
-["No hay sobrecarga","En Java puedes tener dos métodos con el mismo nombre. En Python, el segundo `def` **sustituye** al primero.","def calcular(x):\n    return x * 2\n\ndef calcular(x, y):\n    return x + y\n\nprint(calcular(2, 3))\nprint(calcular(2))","5\nTypeError"],
+["No hay sobrecarga","Dos funciones con el mismo nombre no conviven: el segundo `def` **sustituye** al primero.","def calcular(x):\n    return x * 2\n\ndef calcular(x, y):\n    return x + y\n\nprint(calcular(2, 3))\nprint(calcular(2))","5\nTypeError"],
 ["Docstring","Un texto entre comillas triples al principio de la función que explica qué hace. Informa, pero no comprueba nada."]
 ],["Si falta un argumento obligatorio: **TypeError**.","`descontar(porcentaje=25, 80)` está mal escrito: el que va por posición tiene que ir primero.","Los límites los comprueba un `if`, no la docstring."]);
 

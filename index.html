@@ -932,7 +932,7 @@ E("13","Los datos tienen tipo, y según se cumplan condiciones el programa hace 
 ["`bool`","Solo dos valores: `True` (verdadero) o `False` (falso)."],
 ["`input`","Pregunta algo a quien usa el programa. **Siempre** devuelve texto, aunque escriba un número."],
 ["`int(...)`","Convierte a entero. Así puedes hacer cuentas con lo que escribió el usuario.","texto = \"20\"\nprint(int(texto) + 1)","21"],
-["Indentación","Los 4 espacios al principio de la línea. Dicen qué líneas están **dentro** de un `if`, un `for` o una función. En Java lo hacen las llaves."],
+["Indentación","Los 4 espacios al principio de la línea. Dicen qué líneas están **dentro** de un `if`, un `for` o una función."],
 ["`=` y `==`","`=` guarda un valor. `==` pregunta si dos cosas son iguales."],
 ["`if`, `elif`, `else`","Si pasa esto, haz A. Si no, pero pasa esto otro, haz B. Y si no, haz C.","plazas = 0\nif plazas == 0:\n    print(\"Completo\")\nelse:\n    print(\"Disponible\")","Completo"],
 ["`and`, `or`, `not`","`and`: se tienen que cumplir las dos. `or`: basta con una. `not`: le da la vuelta.","print(True and False)\nprint(True or False)\nprint(not True)","False\nTrue\nFalse"],
@@ -1087,7 +1087,7 @@ E("34","Distintas formas de pasar los datos a una función.",[
 ["Por nombre","Dices a qué parámetro va cada uno y el orden ya da igual.","def descontar(base, porcentaje=0):\n    return base * (1 - porcentaje / 100)\n\nprint(descontar(porcentaje=25, base=80))","60.0"],
 ["Orden correcto","Primero los obligatorios y después los que tienen valor por defecto. Al llamar, primero por posición y luego por nombre."],
 ["Variable global","La que está fuera de las funciones. Es mejor **pasar** el dato como argumento: se ve lo que necesita la función y es más fácil de probar."],
-["No hay sobrecarga","En Java puedes tener dos métodos con el mismo nombre. En Python, el segundo `def` **sustituye** al primero.","def calcular(x):\n    return x * 2\n\ndef calcular(x, y):\n    return x + y\n\nprint(calcular(2, 3))\nprint(calcular(2))","5\nTypeError"],
+["No hay sobrecarga","Dos funciones con el mismo nombre no conviven: el segundo `def` **sustituye** al primero.","def calcular(x):\n    return x * 2\n\ndef calcular(x, y):\n    return x + y\n\nprint(calcular(2, 3))\nprint(calcular(2))","5\nTypeError"],
 ["Docstring","Un texto entre comillas triples al principio de la función que explica qué hace. Informa, pero no comprueba nada."]
 ],["Si falta un argumento obligatorio: **TypeError**.","`descontar(porcentaje=25, 80)` está mal escrito: el que va por posición tiene que ir primero.","Los límites los comprueba un `if`, no la docstring."]);
 
@@ -1119,116 +1119,6 @@ const OPC=[
 ["Hashable","Que sirve como clave de diccionario o como elemento de un conjunto. Los textos lo son; las listas, no."],
 ["Parámetro solo por nombre","Lo que va después de `*` hay que pasarlo escribiendo su nombre.","def media(notas, *, decimales=2):\n    return round(sum(notas) / len(notas), decimales)\n\nprint(media([5, 6, 8], decimales=1))\nprint(media([5, 6], 1))","6.3\nTypeError"],
 ["Límites de `deepcopy`","No sirve para todo: archivos abiertos o conexiones necesitan otro tratamiento."]];
-
-/* EQUIVALENCIAS CON JAVA. JAVA["apartado"] = {inicio del nombre del concepto (sin `): frase}
-   Solo conceptos que ya están en explica.js; construir.mjs avisa si alguno no encaja. */
-const JAVA={
-"11":{
-"Variable":"igual, pero sin escribir el tipo: `int edad = 20;` aquí es `edad = 20`. Tampoco hay punto y coma.",
-"print":"`System.out.println(...)`.",
-"Contador":"`x++`. En Python **no existe** `++`: se escribe `x += 1`."},
-"12":{
-"Archivo .py":"el archivo `.java`, pero sin clase obligatoria ni `main`.",
-"Entorno virtual":"cumple un papel parecido al `pom.xml` de Maven: que cada proyecto tenga sus dependencias.",
-"Intérprete":"allí compilas con `javac` y ejecutas con `java`. Aquí es un solo paso."},
-"13":{
-"float":"`double`.",
-"str":"`String`. Aquí valen comillas dobles o simples.",
-"bool":"`boolean`. Aquí van con mayúscula: `True` y `False`.",
-"input":"`scanner.nextLine()`.",
-"int(...)":"`Integer.parseInt(texto)`.",
-"if, elif, else":"`elif` es `else if`. Sin paréntesis ni llaves, pero con dos puntos.",
-"and, or, not":"`&&`, `||` y `!`.",
-"for con range":"`for (int n = 1; n < 4; n++)`.",
-"strip() y lower()":"`trim()` y `toLowerCase()`."},
-"14":{
-"/":"ojo, allí `7 / 2` entre enteros da 3. Aquí da 3.5.",
-"//":"se parece a dividir dos `int`, pero con negativos cambia: `-7 / 2` da -3 en Java y `-7 // 2` da -4 aquí.",
-"Unir textos con +":"allí `\"Tengo \" + 20` funciona. Aquí da TypeError: hay que usar `str(20)`.",
-"f-string":"`String.format(\"Hola, %s\", nombre)`.",
-":.2f":"`%.2f` en `String.format`.",
-"int(3.9)":"`(int) 3.9`.",
-"str(...)":"`String.valueOf(20)`."},
-"15":{
-"0 <= nota <= 10":"`nota >= 0 && nota <= 10`.",
-"for":"el for-each: `for (int nota : notas)`.",
-"Media":"`len(notas)` es `notas.length` en un array o `notas.size()` en un `ArrayList`.",
-"max(...)":"`Collections.max(lista)`."},
-"16":{
-"try y except":"`try` y `catch`.",
-"ValueError":"con `Integer.parseInt(\"hola\")` sería NumberFormatException.",
-"append":"`lista.add(...)`."},
-"17":{
-"Traceback":"el stack trace. Allí el tipo de error sale arriba; aquí, en la última línea.",
-"NameError":"ni siquiera compilaría. Aquí te enteras al ejecutar.",
-"TypeError":"muchos de estos fallos te los avisa el compilador. Aquí saltan al ejecutar.",
-"ZeroDivisionError":"ArithmeticException, al dividir enteros entre cero.",
-"assert":"también existe, pero allí viene desactivado y aquí activado."},
-"21":{
-"Lista":"es como un **array**, pero crece sola. Lo más parecido es un `ArrayList`.",
-"Tupla":"no hay una igual. Piensa en un array que no se puede modificar.",
-"Conjunto":"un `HashSet`.",
-"Diccionario":"un `HashMap`.",
-"Mutable e inmutable":"un `ArrayList` es mutable y un `String` es inmutable.",
-"Cambiar o añadir":"`mapa.put(clave, valor)`.",
-".items()":"recorrer `mapa.entrySet()`.",
-"len e in":"`size()` y `contains(...)`."},
-"22":{
-"b = a":"pasa igual: `ArrayList b = a` tampoco copia.",
-"b = a.copy()":"`new ArrayList<>(a)`.",
-"==":"es como `a.equals(b)`. **Cuidado**, no es el `==` de Java.",
-"is":"es como el `==` de Java entre objetos.",
-"Lista dentro de lista":"como un array de dos dimensiones: `original[0][0]`."},
-"23":{
-"Último elemento":"`lista.get(lista.size() - 1)`.",
-"Corte":"`lista.subList(1, 3)`, que tampoco incluye el 3.",
-"IndexError":"IndexOutOfBoundsException.",
-"append y extend":"`add(...)` y `addAll(...)`.",
-"None":"`null`.",
-"lista.sort()":"`Collections.sort(lista)`, que también ordena la propia lista.",
-"enumerate":"un `for` con `i`, para tener la posición y el elemento.",
-"remove(valor)":"`lista.remove(...)` pasándole el objeto, no la posición."},
-"24":{
-"Ficha dentro":"un `HashMap` dentro de otro.",
-"KeyError":"ahí `mapa.get(clave)` te daría `null`. Aquí los corchetes lanzan error.",
-".get(":"`mapa.getOrDefault(clave, alternativa)`.",
-"clave in":"`mapa.containsKey(clave)`.",
-"upper()":"`toUpperCase()`. Tampoco cambia el original."},
-"25":{
-"Desempaquetar":"no existe. Harías una asignación por cada variable.",
-"set(lista)":"`new HashSet<>(lista)`.",
-"Unión":"`addAll`, pero aquí sale un conjunto nuevo.",
-"Intersección":"`retainAll`, pero aquí sale un conjunto nuevo.",
-"Diferencia":"`removeAll`, pero aquí sale un conjunto nuevo."},
-"26":{
-"b = a.copy()":"como `new ArrayList<>(a)`: también comparte los objetos de dentro.",
-"deepcopy(a)":"no hay una función así para todo. Tendrías que copiar cada objeto a mano.",
-"is not":"`a != b` entre objetos."},
-"31":{
-"def":"un método `static`, sin escribir tipos y sin clase alrededor.",
-"print no es return":"una función sin `return` es como un método `void`, pero aquí te da None.",
-"raise":"`throw new ...`.",
-"if not notas":"`if (notas.isEmpty())`.",
-"Anotaciones":"allí el tipo es obligatorio y el compilador lo comprueba."},
-"32":{
-"Valor por defecto":"no existe. Se imita escribiendo dos métodos con el mismo nombre.",
-"La solución":"None hace el papel de `null`."},
-"33":{},
-"34":{
-"Por nombre":"no existe.",
-"Variable global":"lo más parecido es un atributo `static`.",
-"Docstring":"el Javadoc."},
-"35":{
-"Módulo":"como una clase con métodos `static` en su propio archivo.",
-"import operaciones":"parecido a usar `Operaciones.duplicar(3)`.",
-"from operaciones":"parecido a un `import static`.",
-"if __name__":"hace el papel de `public static void main`."},
-"36":{
-"try / except / else":"el `else` no existe en el `try` de Java.",
-"pass":"unas llaves vacías: `{ }`."}};
-/* cada frase se une a su concepto: posición 4 de la ficha */
-const JAVA_MAL=[];
-for(const[t,o]of Object.entries(JAVA))for(const[n,x]of Object.entries(o)){const pl=c=>c[0].replace(/`/g,""),cs=EXPL[t].cosas,c=cs.find(c=>pl(c)===n)||cs.find(c=>pl(c).startsWith(n)&&!c[4]);if(c&&!c[4])c[4]=x;else JAVA_MAL.push(t+" "+n)}
 
 
 /* ───────── interfaz ───────── */
@@ -1317,9 +1207,9 @@ function vApr(){const t=D.le;
   return`<div class="lec"><p class="meta" style="margin-top:8px"><button class="bt" id="indice">Índice</button><span>Lección ${i+1} de ${ORDEN.length}</span></p><h2 class="gr2" id="enun" tabindex="-1">${nom(t)}</h2><p class="idea">${mdt(e.idea)}</p>${e.cosas.map(c=>cosa(c)).join("")}${ojo(e.ojo)}
   <div class="acc"><button class="bt p" data-tema="${t[0]},${t[1]}" data-ya="${t}">Ya lo entiendo, ponme preguntas</button>${sg?`<button class="bt" data-lee="${sg}" data-ya="${t}">Siguiente: ${nom(sg)}</button>`:`<button class="bt" data-lee="tr" data-ya="${t}">Ver todas las trampas</button>`}</div></div>`}
  const n=ORDEN.filter(k=>D.vis[k]).length,sg=ORDEN.find(k=>!D.vis[k]);
- return`<h2 class="gr2" id="enun" tabindex="-1" style="margin-top:14px">${n===ORDEN.length?"Ya has leído toda la teoría":n?`Llevas ${n} de ${ORDEN.length} lecciones`:"Empieza aquí, desde cero"}</h2><p class="idea">Cada lección explica qué es cada cosa, con un ejemplo y a qué se parece en Java. Léela y haz después sus preguntas.</p>
+ return`<h2 class="gr2" id="enun" tabindex="-1" style="margin-top:14px">${n===ORDEN.length?"Ya has leído toda la teoría":n?`Llevas ${n} de ${ORDEN.length} lecciones`:"Empieza aquí, desde cero"}</h2><p class="idea">Cada lección explica qué es cada cosa, con un ejemplo y su resultado. Léela y haz después sus preguntas.</p>
  <div class="acc" style="margin:0 0 24px">${sg?`<button class="bt p" data-lee="${sg}">${n?"Seguir":"Empezar"} por ${nom(sg)}</button>`:""}<button class="bt${sg?"":" p"}" data-lee="tr">Todas las trampas</button><button class="bt" data-lee="op">Ampliación</button></div>
- <label class="lab" for="busca">¿Qué es…? Busca una palabra</label><input class="busca" id="busca" type="search" autocomplete="off" placeholder="return, diccionario, array" value="${esc(busca)}"><div id="indi">${indice()}</div>`}
+ <label class="lab" for="busca">¿Qué es…? Busca una palabra</label><input class="busca" id="busca" type="search" autocomplete="off" placeholder="return, diccionario, copia" value="${esc(busca)}"><div id="indi">${indice()}</div>`}
 
 /* dibujo de la portada: hoja de respuestas y lápiz */
 const DIBUJO=`<svg viewBox="0 0 320 300" aria-hidden="true"><g transform="rotate(-7 150 150)"><rect x="52" y="26" width="196" height="256" rx="5" fill="var(--line)"/><rect x="46" y="18" width="196" height="256" rx="5" fill="var(--tint)" stroke="var(--form)" stroke-width="2.5"/><rect x="66" y="38" width="96" height="13" rx="3" fill="var(--form)"/>${Array.from({length:9},(_,i)=>`<rect x="58" y="${72+i*21}" width="9" height="5" fill="var(--lapiz)"/>`+[0,1,2,3].map(j=>`<circle cx="${100+j*35}" cy="${75+i*21}" r="8" fill="${[1,0,3,2,0,1,9,9,9][i]===j?"var(--lapiz)":"var(--bg)"}" stroke="var(--form)" stroke-width="2"/>`).join("")).join("")}</g><g transform="translate(146 209) rotate(-42)"><path d="M0 0L34-13V13Z" fill="#f3d3a4"/><path d="M0 0L11-4.2V4.2Z" fill="#2f2b32"/><rect x="34" y="-13" width="118" height="9" fill="#ffe27a"/><rect x="34" y="-4" width="118" height="8" fill="#ffd43b"/><rect x="34" y="4" width="118" height="9" fill="#dca90f"/><rect x="152" y="-13" width="13" height="26" fill="#b9b3bb"/><path d="M165-13h12a9 9 0 0 1 9 9v8a9 9 0 0 1-9 9h-12Z" fill="#e8688f"/></g></svg>`;
